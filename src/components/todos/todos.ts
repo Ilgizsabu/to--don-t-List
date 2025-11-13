@@ -20,4 +20,14 @@ const todos = [
   }
 ];
 
+type TodoItem = {
+  key: number;
+  title: string;
+  desc?: string;
+  image?: string;
+  done: boolean;
+  createdAt?: string;
+};
+
 export { todos };
+export {type TodoItem };

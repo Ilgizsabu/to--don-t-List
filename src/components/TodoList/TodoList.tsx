@@ -1,13 +1,5 @@
 import type {FC} from 'react';
-
-type TodoItem = {
-  key: number;
-  title: string;
-  desc?: string;
-  image?: string;
-  done: boolean;
-  createdAt?: string;
-};
+import type { TodoItem } from '../todos/todos';
 
 type Props = {
   list: TodoItem[];
