@@ -1,7 +1,7 @@
 const date1 = new Date(2024, 6, 18, 10, 24);
 const date2 = new Date(2024, 6, 19, 14, 47);
 
-const todos = [
+const initialTodos = [
   {
     title: 'Learn React',
     desc: 'As soon as!',
@@ -20,14 +20,4 @@ const todos = [
   }
 ];
 
-type TodoItem = {
-  key: number;
-  title: string;
-  desc?: string;
-  image?: string;
-  done: boolean;
-  createdAt?: string;
-};
-
-export { todos };
-export {type TodoItem };
+export { initialTodos };
