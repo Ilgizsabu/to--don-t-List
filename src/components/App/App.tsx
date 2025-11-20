@@ -1,36 +1,55 @@
-import type { FC } from 'react';
+import type { FC, MouseEvent } from 'react';
 import { useState } from 'react';
-import { TodoList } from '../TodoList/TodoList.tsx';
-import { initialTodos } from '../Todos/Todos.ts';
 import { cnContainer } from '../Title/Title.classname.ts';
+import { Outlet, NavLink } from 'react-router-dom';
 
 const App: FC = () => {
-  const [todos, setTodos] = useState(initialTodos);
+  const [showMenu, setShowMenu] = useState(false);
 
-  const handleDone = (key: number) => {
-    const newTodos = [...todos];
-    const deed = newTodos.find(current => current.key === key);
-    if (deed)
-        deed.done = true;
-    setTodos(newTodos);
-  }
-
-  const handleDel = (key: number) => {
-    const newTodos = todos.filter(current => current.key !== key);
-    setTodos(newTodos);
-  }
+  const handleBurgerClick = (evt: MouseEvent<HTMLElement>) => {
+    evt.preventDefault();
+    setShowMenu(!showMenu);
+  };
 
   return (
     <div className={cnContainer()}>
       <nav className={cnContainer('navbar is-light')}>
         <div className='navbar-brand'>
-          <span className='navbar-item is-uppercase'>
+          <NavLink
+            to='/'
+            className={({ isActive }) =>
+              'navbar-item is-uppercase' + (isActive ? ' is-active' : '')
+            }
+          >
             Todos
-          </span>
+          </NavLink>
+          <a href='/'
+            className={showMenu ? 'navbar-burger is-active' : 'navbar-burger'}
+            onClick={handleBurgerClick}
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </a>
+        </div>
+        <div className={showMenu ? 'navbar-menu is-active' : 'navbar-menu'}
+          onClick={handleBurgerClick}
+        >
+          <div className='navbar-start'>
+            <NavLink
+              to='/add'
+              className={({ isActive }) =>
+                'navbar-item' + (isActive ? ' is-active' : '')
+              }
+            >
+              Add case
+            </NavLink>
+          </div>
         </div>
       </nav>
       <main className='content px-6 py-6'>
-        <TodoList list={todos} onDone={handleDone} onDel={handleDel}/>
+        <Outlet />
       </main>
     </div>
   );
