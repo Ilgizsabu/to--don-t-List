@@ -1,11 +1,12 @@
 import { redirect } from "react-router-dom";
 import { initialTodos } from "../components/Todos/Todos";
+import type  { LoaderFunctionArgs, ActionFunctionArgs } from "react-router-dom";
 
 const getTodos = (): typeof initialTodos => {
   return initialTodos;
 }
 
-const addTodo = async ({ request }: { request: Request }) => {
+const addTodo = async ({ request }: ActionFunctionArgs) => {
   const formData = await request.formData();
   const date = new Date();
   const newTodo = {
@@ -20,16 +21,22 @@ const addTodo = async ({ request }: { request: Request }) => {
   return redirect('/');
 }
 
-const getTodo = ({ params }) => {
+type Todo = {
+  key: number;
+  title: string;
+};
+
+const getTodo = ({ params }: LoaderFunctionArgs): Todo | undefined => {
   const key = Number(params.key);
   const todo = initialTodos.find(current => current.key === key);
   return todo;
 }
 
-const actTodo = ({ params, request }) => {
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+const actTodo = ({ params, request: _request }: ActionFunctionArgs ) => {
   const key = Number(params.key);
   const todo = initialTodos.findIndex(current => current.key === key);
-    if (!todo) {
+    if (todo === -1) {
       throw new Error('Todo not found');
     }
 }

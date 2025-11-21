@@ -4,7 +4,7 @@ const Error404 = () => {
   return (
     <section>
       <h1>Error 404: Page Not Found</h1>
-      <p>The page you are looking for does not exist</p>
+      <p>Come back <Link to='/'>To-do list</Link></p>
     </section>
   );
 }

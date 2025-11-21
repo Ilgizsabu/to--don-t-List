@@ -37,12 +37,7 @@ const App: FC = () => {
           onClick={handleBurgerClick}
         >
           <div className='navbar-start'>
-            <NavLink
-              to='/add'
-              className={({ isActive }) =>
-                'navbar-item' + (isActive ? ' is-active' : '')
-              }
-            >
+            <NavLink to='/add' className={({ isActive }) => 'navbar-item' + (isActive ? ' is-active' : '')}>
               Add case
             </NavLink>
           </div>

@@ -10,9 +10,9 @@ import { Error404 } from "../components/Error404/Error404.tsx";
 const router = createBrowserRouter(
   createRoutesFromElements(
     <Route path='/' element={<App />}>
-      <Route index={true} element={<TodoList loader={getTodos}} />
+      <Route index element={<TodoList />} loader={getTodos} />
       <Route path='add' element={<TodoAdd add={() => {}} />} action={addTodo} />
-      <Route path=' :key' element={<TodoDetail />} loader={getTodo} action={actTodo} errorElement={<Error404 />} />
+      <Route path=':key' element={<TodoDetail />} loader={getTodo} action={actTodo} errorElement={<Error404 />} />
     </Route>
   )
 );
