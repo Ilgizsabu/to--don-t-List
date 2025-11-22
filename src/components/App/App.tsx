@@ -1,30 +1,15 @@
 import type { FC, MouseEvent } from 'react';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { cnContainer } from '../Title/Title.classname.ts';
 import { Outlet, NavLink } from 'react-router-dom';
-import { setStateChangeHandler } from '../../Api/Api.ts';
-import type { User } from 'firebase/auth';
 
 const App: FC = () => {
-  const [showMenu, setShowMenu] = useState(false); // состояние для отображения/скрытия меню
+  const [showMenu, setShowMenu] = useState(false);
 
-  const handleBurgerClick = (evt: MouseEvent<HTMLElement>) => { // обработчик клика по бургер-меню
+  const handleBurgerClick = (evt: MouseEvent<HTMLElement>) => {
     evt.preventDefault();
     setShowMenu(!showMenu);
   };
-
-  const [user, setUser] = useState<User | null>(null); // состояние для хранения информации о пользователе
-
-  const authStateChanged = (authUser: User | null) => { // callback для отслеживания состояния аутентификации
-    setUser(authUser);
-  };
-
-  useEffect(() => {
-    const unsubscribe = setStateChangeHandler(authStateChanged); // подписка на изменения состояния аутентификации
-    return () => {
-      unsubscribe();
-    };
-  }, []); // пустой массив зависимостей, чтобы эффект выполнился только один раз при монтировании компонента
 
   return (
     <div className={cnContainer()}>
@@ -36,7 +21,7 @@ const App: FC = () => {
               'navbar-item is-uppercase' + (isActive ? ' is-active' : '')
             }
           >
-            {user ? `Welcome, ${user.email}` : 'Todos'}
+            Todos
           </NavLink>
           <a href='/'
             className={showMenu ? 'navbar-burger is-active' : 'navbar-burger'}
@@ -52,29 +37,10 @@ const App: FC = () => {
           onClick={handleBurgerClick}
         >
           <div className='navbar-start'>
-            {user && (
             <NavLink to='/add' className={({ isActive }) => 'navbar-item' + (isActive ? ' is-active' : '')}>
               Add case
             </NavLink>
-            )}
-            {!user && (
-            <NavLink to='/login' className={({ isActive }) => 'navbar-item' + (isActive ? ' is-active' : '')}>
-              Login
-            </NavLink>
-            )}
-            {!user && (
-            <NavLink to='/register' className={({ isActive }) => 'navbar-item' + (isActive ? ' is-active' : '')}>
-              Register
-            </NavLink>
-            )}
           </div>
-          {user && (
-            <div className='navbar-end'>
-              <NavLink to='/logout' className='navbar-item'>
-                End
-              </NavLink>
-            </div>
-          )}
         </div>
       </nav>
       <main className='content px-6 py-6'>
