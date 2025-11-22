@@ -1,7 +1,7 @@
 import { useLoaderData } from "react-router-dom";
 
-const TodoDetail = () => { // компонент для отображения деталей конкретного дела
-  const todo = useLoaderData(); // получение данных дела из загрузчика маршрута
+const TodoDetail = () => {
+  const todo = useLoaderData();
   return (
     <section>
       {todo.done &&
