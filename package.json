@@ -12,6 +12,7 @@
   "dependencies": {
     "@bem-react/classname": "1.7.0",
     "bulma": "1.0.4",
+    "firebase": "12.6.0",
     "react": "19.2.0",
     "react-dom": "19.2.0",
     "react-router-dom": "7.9.6"

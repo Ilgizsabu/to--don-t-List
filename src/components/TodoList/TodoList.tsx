@@ -1,7 +1,7 @@
 import { cnTodoList } from '../Title/Title.classname';
 import { useLoaderData, Link, useSubmit } from 'react-router-dom';
 
-type TodoItem = {
+type TodoItem = { // тип данных для элемента списка дел
   key: number;
   title: string;
   desc?: string;
@@ -11,14 +11,14 @@ type TodoItem = {
 };
 
 const TodoList = () => {
-  const list = useLoaderData() as TodoItem[];
+  const list = useLoaderData() as TodoItem[]; // получение данных списка дел из загрузчика маршрута
   const submit = useSubmit();
 
-  const handleDoneClick = (key: number) => {
+  const handleDoneClick = (key: number) => { // обработчик клика по кнопке "Выполнено"
     submit(null, { action: `/${key}`, method: 'patch' });
   };
 
-  const handleDelClick = (key: number) => {
+  const handleDelClick = (key: number) => { // обработчик клика по кнопке "Удалить"
     submit(null, { action: `/${key}`, method: 'delete' });
   }
 
